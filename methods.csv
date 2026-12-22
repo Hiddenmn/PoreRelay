@@ -1,0 +1,82 @@
+method,name,group,checkpoint,primary_contrast,central_transfer,peripheral_transfer,spatial_contrast,initial_contrast
+clip,Signed distance,Geometric,,0,0,0,0,0
+nearest,Nearest phase,Geometric,,0,0,0,0,0
+dry,3D U-Net,Direct,dry,0,0,0,0,0
+cascade_dry,Cascaded U-Nets,Direct,cascade_dry,0,0,0,0,0
+peer.segresnet,SegResNet,Direct,peer.segresnet,0,0,0,0,0
+peer.swin,Swin UNETR,Direct,peer.swin,0,0,0,0,0
+arch.dynds,DynUNet,Direct,arch.dynds,1,1,1,1,1
+arch.deconv_dry,SegResNet + geometry,Direct,arch.deconv_dry,0,0,0,0,0
+med.small_dry,MedNeXt + geometry,Direct,med.small_dry,0,0,0,0,0
+arch.dynds_dry,DynUNet + geometry,Direct,arch.dynds_dry,0,0,0,0,0
+denoise.ddim,Conditional diffusion,Diffusion,denoise.ddim,0,0,0,0,0
+atten.ddim,Two-face diffusion,Diffusion,atten.ddim,0,0,0,0,0
+kernel.space,Global kernel,Nonlocal,kernel.space,0,0,0,0,0
+kernel.local,Tiled kernel,Nonlocal,kernel.local,1,1,1,1,1
+detour.p2r10_near_local,Pore-distance decoder,Nonlocal,detour.p2r10_near_local,0,0,0,0,0
+pool.p2r10_full,Tree filter,Nonlocal,pool.p2r10_full,0,0,0,0,0
+pool.p2r10_one,One quadratic step,Nonlocal,pool.p2r10_one,0,0,0,0,0
+tubular.dynds,DynUNet + clDice,Direct,tubular.dynds,1,1,1,1,1
+crown.p2r10_full,Tree + decoder,Tree + decoder,crown.p2r10_full,1,1,1,1,1
+crown.p0r0_noaux,Reduced tree + decoder,Tree + decoder,crown.p0r0_noaux,0,0,0,0,1
+crown.p2r10_nofilter,No smoothing,Tree + decoder,crown.p2r10_nofilter,0,0,0,0,0
+crown.p2r10_notaper,No attenuation,Tree + decoder,crown.p2r10_notaper,0,0,0,0,0
+crown.p2r10_noaux,No auxiliary loss,Tree + decoder,crown.p2r10_noaux,0,0,0,0,0
+crown.p2r10_full+closed,Tree + decoder + exclusion,Tree + decoder,crown.p2r10_full,0,0,0,0,0
+crown.p2r10_nofilter+closed,No smoothing + exclusion,Tree + decoder,crown.p2r10_nofilter,0,0,0,0,1
+crown.p2r10_nofilter~contour,No smoothing + local fit,Tree + decoder,crown.p2r10_nofilter,0,0,0,0,0
+crown.p2r10_nofilter~fixedcontour,Fixed-path readout,Tree + decoder,crown.p2r10_nofilter,1,1,0,0,1
+crown.p2r10_nofilter~joint,Soft readout,Tree + decoder,crown.p2r10_nofilter,0,0,0,0,1
+redis.trend_gate,Neither update,PoreRelay,redis.trend_gate,0,0,0,0,0
+redis.trend_gate~contour,No path update,PoreRelay,redis.trend_gate,0,1,1,0,1
+redis.trend_euclid~contour,Unit costs,PoreRelay,redis.trend_euclid,0,0,0,0,0
+redis.trend_path,"Geometry only, no local fit",PoreRelay,redis.trend_path,0,0,0,0,0
+redis.trend_path~contour,"Geometry, unit gain",PoreRelay,redis.trend_path,0,0,0,0,0
+contrast.amplitude~contour,"Geometry, learned gain",PoreRelay,contrast.amplitude,0,1,1,0,1
+contrast.pointwise~contour,Local scores instead of paths,PoreRelay,contrast.pointwise,0,0,0,0,1
+redis.trend_lift,After path redistribution,PoreRelay,redis.trend_lift,1,1,0,0,1
+redis.trend_lift~localfit,Unbalanced local fit,PoreRelay,redis.trend_lift,0,0,0,0,0
+redis.trend_free,"Free paths, no local fit",PoreRelay,redis.trend_free,0,0,0,0,0
+redis.trend_free~contour,"Free paths, balanced local fit",PoreRelay,redis.trend_free,0,0,0,0,0
+redis.trend_free~localfit,Both updates free,PoreRelay,redis.trend_free,0,0,0,0,1
+redis.trend_whole~global,Global count,PoreRelay,redis.trend_whole,0,0,0,0,1
+redis.trend_size~bins,Counts by aperture,PoreRelay,redis.trend_size,0,0,0,0,0
+through.lift~through,Two-sided components,PoreRelay,through.lift,0,0,0,0,1
+redis.trend_noaccess~contour,No exclusion,PoreRelay,redis.trend_noaccess,0,0,0,0,1
+contrast.chain~bins,Chain + aperture counts,PoreRelay,contrast.chain,0,0,0,0,1
+contrast.chain~contour,Chain + tree counts,PoreRelay,contrast.chain,0,0,0,0,0
+redis.base_lift~contour,Remove attenuation,PoreRelay,redis.base_lift,0,0,0,0,0
+redis.native_lift~contour,Restore auxiliary loss,PoreRelay,redis.native_lift,0,0,0,0,0
+matched.filter~contour,Restore smoothing,PoreRelay,matched.filter,0,0,0,0,0
+contrast.fixed~contour,Fixed tree fit,PoreRelay,contrast.fixed,0,0,0,0,0
+contrast.anchor~contour,No 3D decoder,PoreRelay,contrast.anchor,0,0,0,0,0
+redis.trend_lift~contour,Two balanced updates,PoreRelay,redis.trend_lift,1,1,1,1,0
+redis.trend_lift~front,PoreRelay,Interface,redis.trend_lift,0,1,1,0,0
+contrast.chain~front,Chain in place of tree,Interface,contrast.chain,1,0,0,0,0
+contrast.fixed~front,Fixed tree inputs,Interface,contrast.fixed,1,0,0,0,0
+contrast.anchor~front,No decoder,Interface,contrast.anchor,1,0,0,0,0
+redis.trend_gate~front,No competing paths,Interface,redis.trend_gate,1,1,1,1,0
+contrast.pointwise~front,Pointwise evidence,Interface,contrast.pointwise,1,0,0,0,0
+redis.trend_lift~bypass,Bypass paths at inference,Interface,redis.trend_lift,1,0,0,0,0
+redis.trend_lift~step,One interface step,Interface,redis.trend_lift,1,0,0,0,0
+redis.trend_lift~quick,Quarter-length rollout,Interface,redis.trend_lift,0,0,0,0,0
+redis.trend_lift~half,Half-length rollout,Interface,redis.trend_lift,0,0,0,0,0
+redis.trend_lift~flat,Linear neighbourhood,Interface,redis.trend_lift,0,0,0,0,0
+redis.trend_lift~planes,In-plane neighbours,Interface,redis.trend_lift,0,0,0,0,0
+redis.trend_lift~cooled,Fixed local response,Interface,redis.trend_lift,0,0,0,0,0
+redis.trend_gate~fixedfront,Add fixed paths after training,Interface,redis.trend_gate,1,1,1,1,0
+redis.trend_gate~driftfront,Add unbalanced fixed paths,Interface,redis.trend_gate,0,0,0,0,0
+crown.p2r10_nofilter~fixedfront,Tree baseline with fixed paths,Interface,crown.p2r10_nofilter,1,1,0,0,0
+crown.p2r10_full~front,Tree baseline with interface,Interface,crown.p2r10_full,0,0,0,0,0
+crown.p2r10_nofilter~front,Unsmoothed tree with interface,Interface,crown.p2r10_nofilter,0,0,0,0,0
+redis.trend_free~front,Free path update,Interface,redis.trend_free,1,0,0,0,0
+redis.trend_whole~front,One count per volume,Interface,redis.trend_whole,1,0,0,0,0
+contrast.amplitude~front,Fixed costs with fitted gain,Interface,contrast.amplitude,1,1,1,1,0
+redis.trend_path~front,Fixed costs and gain,Interface,redis.trend_path,0,0,0,0,0
+redis.trend_noaccess~front,Keep enclosed pockets,Interface,redis.trend_noaccess,1,0,0,0,0
+redis.trend_euclid~front,Constant voxel costs,Interface,redis.trend_euclid,0,0,0,0,0
+redis.trend_size~front,One count per aperture,Interface,redis.trend_size,0,0,0,0,0
+through.lift~front,Counts on two-sided branches,Interface,through.lift,0,0,0,0,0
+redis.base_lift~front,Untapered branch fit,Interface,redis.base_lift,0,0,0,0,0
+matched.filter~front,With smoothing,Interface,matched.filter,0,0,0,0,0
+redis.native_lift~front,With auxiliary loss,Interface,redis.native_lift,0,0,0,0,0

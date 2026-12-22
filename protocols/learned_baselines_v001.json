@@ -1,0 +1,45 @@
+{
+  "library": {
+    "monai": "1.5.2",
+    "einops": "0.8.2"
+  },
+  "architectures": {
+    "segresnet_prior": {
+      "spatial_dims": 3,
+      "init_filters": 16,
+      "blocks_down": [
+        1,
+        2,
+        2,
+        4
+      ],
+      "blocks_up": [
+        1,
+        1,
+        1
+      ]
+    },
+    "swin_unetr_prior": {
+      "spatial_dims": 3,
+      "feature_size": 24,
+      "depths": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "num_heads": [
+        3,
+        6,
+        12,
+        24
+      ],
+      "window_size": 4,
+      "use_checkpoint": true
+    }
+  },
+  "architecture_sha256": {
+    "segresnet.py": "c4d91222f764ee40327377959fe53f8068fc3281957399e494529cfdf920394b",
+    "swin_unetr.py": "424afe9658b3c41befe96ecb1d722a811155094ab24adb8a1cad1f9fd1ea6bb0"
+  }
+}

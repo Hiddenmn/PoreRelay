@@ -1,0 +1,118 @@
+{
+  "widths": [
+    32,
+    16
+  ],
+  "seeds": [
+    587460120,
+    1828373499,
+    785731048,
+    826681942,
+    118166741,
+    1734508703,
+    1811678935,
+    84457796,
+    1851190617,
+    2059698802,
+    1660429022,
+    2002429486
+  ],
+  "arms": [
+    "dry",
+    "cascade_dry",
+    "peer.segresnet",
+    "peer.swin",
+    "arch.dynds",
+    "arch.deconv_dry",
+    "med.small_dry",
+    "denoise.ddim",
+    "atten.ddim",
+    "crown.p2r10_full",
+    "crown.p2r10_local",
+    "crown.p2r10_curve",
+    "crown.p2r10_fixed",
+    "crown.p2r10_nocorrect",
+    "crown.p2r10_notaper",
+    "crown.p2r10_unbound",
+    "crown.p2r10_noaux",
+    "crown.p2r10_nofilter",
+    "crown.p2r10_nooffset",
+    "crown.p2r10_nosensor",
+    "span.0_crown_p2r10_full",
+    "span.1_crown_p2r10_full",
+    "span.4_crown_p2r10_full",
+    "arch.dynds_dry",
+    "kernel.space",
+    "kernel.local",
+    "pool.p2r10_full",
+    "pool.p2r10_one",
+    "detour.p2r10_near_local"
+  ],
+  "full": "crown.p2r10_full",
+  "best": "arch.dynds",
+  "own": [
+    "dry",
+    "cascade_dry",
+    "peer.segresnet",
+    "peer.swin",
+    "arch.dynds",
+    "arch.deconv_dry",
+    "med.small_dry",
+    "denoise.ddim",
+    "atten.ddim",
+    "crown.p2r10_full",
+    "crown.p2r10_local",
+    "crown.p2r10_curve",
+    "crown.p2r10_fixed",
+    "crown.p2r10_nocorrect",
+    "crown.p2r10_notaper",
+    "crown.p2r10_unbound",
+    "crown.p2r10_noaux",
+    "crown.p2r10_nofilter",
+    "crown.p2r10_nooffset",
+    "crown.p2r10_nosensor",
+    "span.0_crown_p2r10_full",
+    "span.1_crown_p2r10_full",
+    "span.4_crown_p2r10_full",
+    "arch.dynds_dry",
+    "kernel.space",
+    "kernel.local",
+    "pool.p2r10_full",
+    "pool.p2r10_one",
+    "detour.p2r10_near_local"
+  ],
+  "published": [
+    "crown.p2r10_full",
+    "arch.dynds",
+    "dry"
+  ],
+  "shift": [
+    "crown.p2r10_full",
+    "arch.dynds",
+    "dry"
+  ],
+  "analytic": [
+    "clip",
+    "law.p0_l100"
+  ],
+  "options": {
+    "edge": 128,
+    "stride": 80,
+    "batch": 1,
+    "tta": [
+      0
+    ]
+  },
+  "fixed_controls": {
+    "neural": "arch.dynds",
+    "local": "crown.p2r10_local",
+    "chain": "crown.p2r10_curve",
+    "evidence": "crown.p2r10_fixed",
+    "decoder": "crown.p2r10_nocorrect",
+    "analytical": "analytical"
+  },
+  "support_parameters": {
+    "exponent": 2,
+    "length": 100
+  }
+}
